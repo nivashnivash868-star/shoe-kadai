@@ -1,0 +1,176 @@
+/* ==========================================================================
+   Shoe Kadai — ThemeForest UI Kit: Base Layout & Responsive Grids
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  background: var(--sk-paper);
+  color: var(--sk-ink);
+  font-family: var(--sk-font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--sk-accent);
+  outline-offset: 2px;
+}
+
+/* Fixed 3D WebGL Canvas */
+.sk-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100lvh;
+  z-index: 0;
+  display: block;
+  touch-action: pan-y;
+}
+
+/* Scrollable Page Sections */
+.sk-scroll-container {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.sk-screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+
+.sk-screen--look {
+  height: 180vh;
+}
+
+.sk-screen--walk {
+  height: 200vh;
+}
+
+.sk-screen--stories {
+  height: 220vh;
+}
+
+.sk-sticky {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sk-overlay {
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--sk-nav-h) + 18px + var(--sk-safe-top))
+    max(3.5vw, calc(20px + var(--sk-safe-right)))
+    max(3.2vh, calc(24px + var(--sk-safe-bottom)))
+    max(3.5vw, calc(20px + var(--sk-safe-left)));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.sk-interactive {
+  pointer-events: auto;
+}
+
+.sk-font-display {
+  font-family: var(--sk-font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.92;
+}
+
+.sk-font-condensed {
+  font-family: var(--sk-font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* Tablet & Phone Breakpoints */
+@media (max-width: 900px) {
+  .sk-wire-links {
+    display: none !important;
+  }
+  .sk-mobile-menu-btn {
+    display: inline-flex !important;
+  }
+  .sk-look-grid {
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto 1fr auto auto !important;
+  }
+  .sk-look-buy {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    align-items: flex-start !important;
+    margin-bottom: 10px;
+  }
+  .sk-look-actions-bottom {
+    grid-column: 1 !important;
+    grid-row: 4 !important;
+    justify-self: start !important;
+  }
+  .sk-look-callout {
+    max-width: 170px !important;
+  }
+  .sk-line-bottom {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+  .sk-line-right {
+    align-items: flex-start !important;
+  }
+  .sk-line-desc {
+    text-align: left !important;
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --sk-nav-h: 54px;
+  }
+  .sk-pick-headline {
+    font-size: clamp(36px, 9vh, 64px) !important;
+    margin-bottom: 12px !important;
+  }
+  .sk-look-title {
+    font-size: 28px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -547,13 +547,22 @@ export default function ScreenOverlays({
       <section data-screen-index={7} className="screen-section">
         <div className="screen-overlay">
           <div className="nest-top">
-            <button
-              type="button"
-              className="pill-btn interactive"
-              onClick={() => roostStore.triggerDropExtraShoe()}
-            >
-              Drop another
-            </button>
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              <button
+                type="button"
+                className="pill-btn interactive"
+                onClick={() => roostStore.triggerDropExtraShoe()}
+              >
+                Drop another
+              </button>
+              <a
+                href="/downloads/shoe-kadai-themeforest.zip"
+                download="shoe-kadai-themeforest.zip"
+                className="pill-btn pill-btn--outline interactive"
+              >
+                Download UI (.zip)
+              </a>
+            </div>
             <button
               type="button"
               className="pill-btn pill-btn--outline interactive"

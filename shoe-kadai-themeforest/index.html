@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SHOE KADAI — 3D Shoe Showcase UI Template</title>
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.172.0"
+      }
+    }
+  </script>
+</head>
+<body>
+  <!-- Fixed 3D WebGL Canvas -->
+  <canvas id="sk-canvas" class="sk-canvas" aria-hidden="true"></canvas>
+
+  <!-- Bird-on-a-Wire Navigation -->
+  <nav id="sk-wire-nav" class="sk-wire-nav is-dark" aria-label="Primary sections">
+    <canvas id="sk-wire-canvas" class="sk-wire-nav-canvas" aria-hidden="true"></canvas>
+    <div class="sk-wire-nav-inner">
+      <button type="button" class="sk-wire-logo-btn" data-nav-screen="0" aria-label="Shoe Kadai home">
+        <svg viewBox="0 0 92 42" width="84" height="38" fill="none">
+          <path d="M6 31 L12 8 L34 5 Q52 17 82 22 Q86 27 83 31 Z" stroke="currentColor" stroke-width="2.4" />
+          <path d="M5 32 Q44 37 84 31 L84 36 Q44 41 5 36 Z" fill="currentColor" />
+          <text x="41" y="24" text-anchor="middle" fill="currentColor" font-family="Impact, sans-serif" font-size="9.2">SHOE KADAI</text>
+        </svg>
+      </button>
+
+      <div class="sk-wire-links">
+        <button type="button" class="sk-wire-link is-active" data-nav-screen="0">Pick</button>
+        <button type="button" class="sk-wire-link" data-nav-screen="1">Look</button>
+        <button type="button" class="sk-wire-link" data-nav-screen="2">Line</button>
+        <button type="button" class="sk-wire-link" data-nav-screen="3">Walk</button>
+        <button type="button" class="sk-wire-link" data-nav-screen="4">Ball</button>
+        <button type="button" class="sk-wire-link" data-nav-screen="5">Portraits</button>
+        <button type="button" class="sk-wire-link" data-nav-screen="6">Stories</button>
+        <button type="button" class="sk-wire-link" data-nav-screen="7">Nest</button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button id="sk-mobile-menu-btn" type="button" class="sk-mobile-menu-btn">Menu</button>
+        <button id="sk-bag-open" type="button" class="sk-wire-bag-btn" aria-label="Shopping bag">
+          <svg viewBox="0 0 36 40" width="34" height="38" style="position:absolute;inset:0">
+            <path d="M11 12 C11 5, 25 5, 25 12" stroke="currentColor" stroke-width="2.2" fill="none" />
+            <path d="M5 12 L31 12 L33 36 L3 36 Z" fill="currentColor" />
+          </svg>
+          <span id="sk-bag-count" class="sk-wire-bag-count" style="color:var(--sk-paper)">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Drawer -->
+  <div id="sk-mobile-drawer" class="sk-mobile-drawer" hidden>
+    <button id="sk-drawer-close" type="button" class="sk-pill-btn sk-pill-btn--outline" style="position:absolute;top:24px;right:24px">Close</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="0">Pick</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="1">Look</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="2">Line</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="3">Walk</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="4">Ball</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="5">Portraits</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="6">Stories</button>
+    <button type="button" class="sk-drawer-item" data-drawer-screen="7">Nest</button>
+  </div>
+
+  <!-- 8-Screen Scrollable UI Overlays -->
+  <main class="sk-scroll-container">
+    <!-- 0. PICK -->
+    <section data-screen-index="0" class="sk-screen">
+      <div class="sk-overlay">
+        <div class="sk-pick-left">
+          <div id="sk-pick-kicker" class="sk-pick-kicker">CARDINAL BOOT</div>
+          <h1 id="sk-pick-headline" class="sk-pick-headline">Red<br>digs in.</h1>
+          <div class="sk-pick-cta-row">
+            <button id="sk-pick-shop" type="button" class="sk-pick-shop-btn">Shop Cardinal</button>
+            <span id="sk-pick-price" class="sk-pick-price">₹15,999</span>
+          </div>
+        </div>
+        <div class="sk-pick-bottom">
+          <button id="sk-pick-prev" type="button" class="sk-pick-arrow" aria-label="Previous shoe">←</button>
+          <div id="sk-pick-dots" class="sk-pick-dots"></div>
+          <button id="sk-pick-next" type="button" class="sk-pick-arrow" aria-label="Next shoe">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. LOOK -->
+    <section data-screen-index="1" class="sk-screen sk-screen--look">
+      <div class="sk-sticky">
+        <div class="sk-overlay">
+          <div class="sk-look-grid">
+            <div class="sk-look-header">
+              <h2 id="sk-look-title" class="sk-look-title">Cardinal</h2>
+              <p id="sk-look-desc" class="sk-look-desc">Red leather, padded collar, clean white sole.</p>
+            </div>
+            <div class="sk-look-buy">
+              <div id="sk-look-price" class="sk-look-price">₹15,999</div>
+              <div class="sk-size-row" data-size-row></div>
+              <button id="sk-look-add" type="button" class="sk-look-add-btn">
+                <span>ADD TO BAG</span>
+                <span class="sk-size-tag">Size <strong id="sk-look-size-num">8</strong></span>
+              </button>
+            </div>
+            <div class="sk-look-callout" style="left:3.5vw;top:33vh">
+              <div class="sk-look-callout-name">Upper</div>
+              <div class="sk-look-callout-desc">The part you see. Stitched to take a beating.</div>
+            </div>
+            <div class="sk-look-callout" style="right:3.5vw;top:45vh;text-align:right">
+              <div class="sk-look-callout-name">Sock</div>
+              <div class="sk-look-callout-desc">The soft bit. It's all your foot ever touches.</div>
+            </div>
+            <div class="sk-look-callout" style="left:3.5vw;top:55vh">
+              <div class="sk-look-callout-name">Footbed</div>
+              <div class="sk-look-callout-desc">Takes each step: heel, then ball, then toes.</div>
+            </div>
+            <div class="sk-look-callout" style="right:3.5vw;top:63vh;text-align:right">
+              <div class="sk-look-callout-name">Springs</div>
+              <div class="sk-look-callout-desc">Squash when you land. Push when you leave.</div>
+            </div>
+            <div class="sk-look-callout" style="left:3.5vw;top:73vh">
+              <div class="sk-look-callout-name">Sole</div>
+              <div class="sk-look-callout-desc">Rubber tread. It holds on so you can let go.</div>
+            </div>
+            <div class="sk-look-actions-bottom">
+              <button id="sk-look-toggle" type="button" class="sk-pill-btn sk-pill-btn--outline">Snap it shut</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LINE -->
+    <section data-screen-index="2" class="sk-screen">
+      <div class="sk-overlay">
+        <div class="sk-line-bottom">
+          <div class="sk-line-left">
+            <div id="sk-line-price" class="sk-line-price">₹15,999</div>
+            <div class="sk-line-hint">Tap your size and we'll box it up.</div>
+            <div class="sk-size-row" data-size-row data-pack="true"></div>
+          </div>
+          <div class="sk-line-right">
+            <div id="sk-line-desc" class="sk-line-desc">Red leather, padded collar, clean white sole.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WALK -->
+    <section data-screen-index="3" class="sk-screen sk-screen--walk">
+      <div class="sk-sticky">
+        <div class="sk-overlay">
+          <div class="sk-walk-bottom">
+            <p style="font-size:13px;line-height:1.45">Nobody in them yet.<br>Keep scrolling, they'll keep walking.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BALL -->
+    <section data-screen-index="4" class="sk-screen">
+      <div class="sk-overlay">
+        <div class="sk-ball-bottom">
+          <div class="sk-ball-bar">
+            <button type="button" class="sk-pill-btn">Everything</button>
+            <button type="button" class="sk-pill-btn sk-pill-btn--outline">Boots</button>
+            <button type="button" class="sk-pill-btn sk-pill-btn--outline">High</button>
+            <button type="button" class="sk-pill-btn sk-pill-btn--outline">Low</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PORTRAITS -->
+    <section data-screen-index="5" class="sk-screen">
+      <div class="sk-overlay">
+        <div>
+          <h2 class="sk-font-condensed" style="font-size:clamp(28px,3.2vw,48px)">Family portraits</h2>
+          <p style="font-size:13px;color:var(--sk-muted)">Tap a frame to walk inside it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. STORIES -->
+    <section data-screen-index="6" class="sk-screen sk-screen--stories">
+      <div class="sk-sticky">
+        <div class="sk-overlay">
+          <div class="sk-stories-header">
+            <div style="font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--sk-muted)">Kept in a shoebox</div>
+            <h2 id="sk-story-title" class="sk-font-condensed" style="font-size:clamp(28px,3.5vw,50px)">Wet shoes want newspaper</h2>
+          </div>
+          <div id="sk-story-sheet" class="sk-stories-back-sheet" hidden>
+            <h3 id="sk-story-sheet-title" class="sk-font-condensed" style="font-size:28px;margin-bottom:12px"></h3>
+            <div id="sk-story-sheet-body" style="font-size:14px;line-height:1.55"></div>
+            <button id="sk-story-close" type="button" class="sk-pill-btn" style="margin-top:8px">See the photo</button>
+          </div>
+          <div class="sk-stories-controls">
+            <div style="display:flex;gap:8px">
+              <button id="sk-story-prev" type="button" class="sk-pill-btn sk-pill-btn--outline">Prev</button>
+              <button id="sk-story-next" type="button" class="sk-pill-btn sk-pill-btn--outline">Next</button>
+            </div>
+            <button id="sk-story-flip" type="button" class="sk-pill-btn">Read the back</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. NEST -->
+    <section data-screen-index="7" class="sk-screen">
+      <div class="sk-overlay">
+        <div class="sk-nest-top">
+          <button id="sk-nest-top" type="button" class="sk-pill-btn sk-pill-btn--outline sk-interactive">Back to the top</button>
+        </div>
+        <div class="sk-nest-bottom">
+          <div>
+            <div style="font-weight:700;font-size:13px;margin-bottom:6px">New birds, by post</div>
+            <form style="display:flex;gap:8px" onsubmit="event.preventDefault();this.innerHTML='<strong>Thanks — we will send word.</strong>'">
+              <input type="email" required placeholder="you@example.com" class="sk-nest-input" />
+              <button type="submit" class="sk-pill-btn">Send</button>
+            </form>
+          </div>
+          <div style="font-size:11px;color:var(--sk-muted)">
+            <strong>Shoe Kadai</strong> — 3D Shoe Showcase UI Template.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bag Drawer -->
+  <div id="sk-bag-backdrop" class="sk-bag-backdrop" hidden>
+    <div class="sk-bag-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h2 class="sk-font-condensed" style="font-size:32px">Your bag</h2>
+        <button id="sk-bag-close" type="button" class="sk-pill-btn sk-pill-btn--outline">Close</button>
+      </div>
+      <div id="sk-bag-items" class="sk-bag-items"></div>
+      <div style="border-top:1px solid rgba(20,20,22,0.12);padding-top:16px;display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800">
+          <span>Total</span>
+          <span id="sk-bag-total">₹0</span>
+        </div>
+        <button id="sk-bag-checkout" type="button" class="sk-pill-btn" style="width:100%;padding:14px">Check out</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initThreeScene } from "./js/three-scene.js";
+    import { initWireNav } from "./js/wire-nav.js";
+    import { initUIInteractions } from "./js/ui-interactions.js";
+
+    const { scrollToScreen } = initThreeScene();
+    initWireNav(scrollToScreen);
+    initUIInteractions(scrollToScreen);
+  </script>
+</body>
+</html>
