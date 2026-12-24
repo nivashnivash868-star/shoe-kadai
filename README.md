@@ -215,3 +215,14 @@ Roost is a demo shop. Nothing is sold. The pictures above show work by these mak
 - **Shoe scans:** Google Scanned Objects, CC BY 4.0, modified.
 - **Bird films,** from Wikimedia Commons, trimmed and cropped: flamingo by Giles Laurent (CC BY-SA 4.0), macaw by TV Brasil (CC BY 3.0), raven by Marc Plomp (CC BY-SA 3.0 NL), robin by NaIzletuSi (CC BY 3.0), cardinal by Robert Nunnally (CC BY 2.0).
 - **Photos,** from Burst by Shopify, cropped: Mitul Shah, Samuel Young Lee, Matthew Henry, Vi Tran Thi Mong, Rocco Stoppoloni and Shopify Partners.
+
+
+## Client website concept
+
+**Portfolio demonstration · Footwear retail**
+
+Interactive 3D product storytelling, scroll animation and product presentation.
+
+This is a demonstration of a potential client website, not a claim of a commissioned project or an operational commercial service. Branding, content and integrations can be adapted to client requirements, subject to asset licensing and implementation scope.
+
+[Explore the designer's portfolio](https://my-portfolio-fkmb.vercel.app/)
